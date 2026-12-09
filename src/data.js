@@ -15,7 +15,7 @@ export const profile = {
 };
 
 export const stats = [
-  { value: "20M+", label: "Views" },
+  { value: "30M+", label: "Views" },
   { value: "20+", label: "Brands" },
   { value: "500+", label: "Videos" },
 ];
