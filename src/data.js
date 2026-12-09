@@ -90,3 +90,16 @@ export const services = [
     desc: "Show the product in use, step by step, with a clear hook and CTA.",
   },
 ];
+
+
+const shot = (url) => ({
+  thumb: url.replace("/upload/", "/upload/w_300,q_auto,f_auto/"),
+  full: url.replace("/upload/", "/upload/w_1000,q_auto,f_auto/"),
+});
+
+export const proof = [
+  shot("https://res.cloudinary.com/rbdpzww9/image/upload/v1796799360/IMG_2197.jpg"),
+  shot("https://res.cloudinary.com/rbdpzww9/image/upload/v1796799361/IMG_2199.jpg"),
+  shot("https://res.cloudinary.com/rbdpzww9/image/upload/v1796799361/IMG_2200.jpg"),
+  shot("https://res.cloudinary.com/rbdpzww9/image/upload/v1796799361/IMG_2201.jpg"),
+];

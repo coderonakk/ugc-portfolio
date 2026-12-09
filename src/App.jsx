@@ -2,6 +2,7 @@ import { MotionConfig } from "framer-motion";
 import Hero, { waLink } from "./components/Hero";
 import Marquee from "./components/Marquee";
 import Experience from "./components/Experience";
+import Proof from "./components/proof";
 import Videos from "./components/Videos";
 import Offer from "./components/Offer";
 import Contact from "./components/Contact";
@@ -14,6 +15,7 @@ export default function App() {
         <Hero />
         <Marquee />
         <Experience />
+        <Proof />
         <Videos />
         <Offer />
         <Contact />
@@ -32,4 +34,3 @@ export default function App() {
     </MotionConfig>
   );
 }
-  
