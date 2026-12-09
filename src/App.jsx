@@ -2,7 +2,7 @@ import { MotionConfig } from "framer-motion";
 import Hero, { waLink } from "./components/Hero";
 import Marquee from "./components/Marquee";
 import Experience from "./components/Experience";
-import Proof from "./components/proof";
+import Proof from "./components/Receipts";
 import Videos from "./components/Videos";
 import Offer from "./components/Offer";
 import Contact from "./components/Contact";
