@@ -102,4 +102,5 @@ export const proof = [
   shot("https://res.cloudinary.com/rbdpzww9/image/upload/v1796799361/IMG_2199.jpg"),
   shot("https://res.cloudinary.com/rbdpzww9/image/upload/v1796799361/IMG_2200.jpg"),
   shot("https://res.cloudinary.com/rbdpzww9/image/upload/v1796799361/IMG_2201.jpg"),
+  shot("https://res.cloudinary.com/rbdpzww9/image/upload/v1796799361/IMG_2201.jpg"),
 ];
