@@ -5,6 +5,11 @@ import Reveal from "./Reveal";
 
 function VideoCard({ v, playing, onToggle }) {
   const ref = useRef(null);
+  // If the compressed link fails, switch to the plain fallback link once.
+  const [src, setSrc] = useState(v.src);
+  const onError = () => {
+    if (v.fallback && src !== v.fallback) setSrc(v.fallback);
+  };
 
   useEffect(() => {
     const el = ref.current;
@@ -14,22 +19,23 @@ function VideoCard({ v, playing, onToggle }) {
     } else {
       el.pause();
     }
-  }, [playing]);
+  }, [playing, src]);
 
   return (
     <div className="w-[68%] shrink-0 snap-center sm:w-[44%] md:w-auto">
       <div className="relative aspect-[9/16] overflow-hidden rounded-2xl border border-line bg-card">
-        {v.src ? (
+        {src ? (
           <>
             <video
               ref={ref}
-              src={v.src}
+              src={src}
               poster={v.poster || undefined}
               preload="none"
               playsInline
               loop
               className="h-full w-full object-cover"
               onClick={() => onToggle(v.id)}
+              onError={onError}
             />
             {!playing && (
               <button
@@ -48,20 +54,6 @@ function VideoCard({ v, playing, onToggle }) {
             <span className="text-3xl">▶</span>
             <span className="text-xs">Video coming soon</span>
           </div>
-        )}
-      </div>
-
-      <div className="mt-3 px-1">
-        {v.views ? (
-          <p className="font-hand text-3xl leading-none font-bold text-accent">
-            {v.views}
-          </p>
-        ) : (
-          v.note && (
-            <p className="text-sm leading-snug font-medium text-ink/80">
-              {v.note}
-            </p>
-          )
         )}
       </div>
     </div>

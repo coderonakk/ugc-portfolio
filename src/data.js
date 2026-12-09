@@ -7,79 +7,69 @@ export const profile = {
   role: "UGC Creator",
   tagline: "I make content people",
   taglineHand: "actually watch.", // shows in yellow handwriting
-  bio: "8M+ views in under a month. Scroll-stopping UGC for brands that want real attention, not just polished ads.",
-  photo: "https://res.cloudinary.com/rbdpzww9/image/upload/v1791261866/file_00000000bcdc821188659d1c9b531e20.png", // put your photo in the /public folder
+  bio: "20M+ views generated. Scroll-stopping UGC for brands that want real attention, not just polished ads.",
+  photo: "https://res.cloudinary.com/rbdpzww9/image/upload/v1791261866/file_00000000bcdc821188659d1c9b531e20.png",
   handle: "@techwithronak65",
   instagram: "https://instagram.com/techwithronak65",
   email: "workwithronakk@gmail.com",
 };
 
 export const stats = [
-  { value: "8M+", label: "Views" },
-  { value: "10+", label: "Brands" },
-  { value: "100+", label: "Videos" },
+  { value: "20M+", label: "Views" },
+  { value: "20+", label: "Brands" },
+  { value: "500+", label: "Videos" },
 ];
 
-// NEW BRAND? Paste one object at the TOP of this list. That's it.
+// NEW BRAND? Paste one line in this list. Order here = order on the site.
 // logo: optional. Put the image in /public (e.g. "/logos/brand.png") or use a URL.
 //       With no logo, a letter tile is shown.
-// link: optional. Makes the row clickable.
 export const experience = [
-  { brand: "ASTRA AI", category: "Study", logo: "", link: "https://astra-ai.co/" },
-  { brand: "Tarko AI", category: "Study", logo: "", link: "https://www.tarko-ai.com/`" },
-  { brand: "PARAKEET AI", category: "Interview prep", logo: "", link: "https://www.parakeet-ai.com/" },
-  { brand: "KISMO", category: "Astrology", logo: "", link: "https://www.kismo.app/" },
-  { brand: "PURE", category: "Lifestyle", logo: "", link: "https://pure.app/" },
-  { brand: "LockedInAI", category: "interview prep", logo: "", link: "https://pure.app/" },
-  { brand: "Viral Fission", category: "Lifestyle", logo: "", link: "https://www.viralfission.com/" },
+  // The first 12 show by default; the rest sit behind "Show all".
+  // So put the names you most want seen first.
+  { brand: "Picsart", category: "AI & SaaS", logo: "" },
+  { brand: "OpusClip", category: "AI & SaaS", logo: "" },
+  { brand: "Astra AI", category: "Study apps", logo: "" },
+  { brand: "Tarko AI", category: "Study apps", logo: "" },
+  { brand: "PURE", category: "Lifestyle", logo: "" },
+  { brand: "Culture Circle", category: "Lifestyle", logo: "" },
+  { brand: "Viral Fission", category: "Lifestyle", logo: "" },
+  { brand: "Kismo", category: "Lifestyle", logo: "" },
+  { brand: "Parakeet AI", category: "AI & SaaS", logo: "" },
+  { brand: "LockedInAI", category: "AI & SaaS", logo: "" },
+  { brand: "Univest", category: "AI & SaaS", logo: "" },
+  { brand: "RoboApply", category: "AI & SaaS", logo: "" },
+  { brand: "Darwinity", category: "Study apps", logo: "" },
+  { brand: "Lytmus", category: "Study apps", logo: "" },
+  { brand: "ProLearn", category: "Study apps", logo: "" },
+  { brand: "Yope", category: "Lifestyle", logo: "" },
+  { brand: "Bump", category: "Lifestyle", logo: "" },
+  { brand: "Kixy", category: "AI & SaaS", logo: "" },
+  { brand: "Hullawave", category: "AI & SaaS", logo: "" },
+  { brand: "Kerfclip", category: "AI & SaaS", logo: "" },
+  { brand: "Octupie", category: "AI & SaaS", logo: "" },
+  { brand: "Octuedit", category: "AI & SaaS", logo: "" },
 ];
 
-// For each video fill EITHER `views` (for viral ones) OR `note` (for good ones
-// that didn't go viral). No brand name is shown on purpose.
-// src / poster: optional. Host mp4s on ImageKit (vertical, under ~10 MB).
+// ---- VIDEOS ----------------------------------------------------
+// ADD A NEW VIDEO: copy the text after "public_id=" from the Cloudinary link you have,
+// and paste it inside cld("..."). One new line per video, e.g.
+//   https://player.cloudinary.com/embed/?cloud_name=rbdpzww9&public_id=ABC-123
+//   ->   { id: 14, ...cld("ABC-123") },
+// (A direct link works too: paste what comes after /upload/ without the .mp4)
+const CLD = "https://res.cloudinary.com/rbdpzww9/video/upload/";
+const cld = (path) => ({
+  src: `${CLD}q_auto,w_720/${path}.mp4`, // compressed, loads fast
+  fallback: `${CLD}${path}.mp4`, // plain link, used automatically if the first one fails
+  poster: `${CLD}so_0,w_480,q_auto/${path}.jpg`,
+});
+
+// Videos show in this order. The site shows only the videos, no captions.
 export const videos = [
-  {
-    id: 1,
-    src: "https://res.cloudinary.com/rbdpzww9/video/upload/q_auto,w_720/v1791693439/Hack_your_Exams____studytips__fyp__chatgpt__exam__collage_MP4.mp4",
-    poster: "https://res.cloudinary.com/rbdpzww9/video/upload/so_0,w_480,q_auto/v1791693439/Hack_your_Exams____studytips__fyp__chatgpt__exam__collage_MP4.jpg",
-  }, ,
-  {
-    id: 2,
-    src: "https://res.cloudinary.com/rbdpzww9/video/upload/q_auto,w_720/VID_20261002_223744_217_bsl.mp4",
-    poster: "https://res.cloudinary.com/rbdpzww9/video/upload/so_0,w_480,q_auto/VID_20261002_223744_217_bsl.jpg",
-  },
-  {
-    id: 3,
-    src: "https://res.cloudinary.com/rbdpzww9/video/upload/q_auto,w_720/v1791261527/VID_20261002_022634_777_bsl.mp4",
-    poster: "https://res.cloudinary.com/rbdpzww9/video/upload/so_0,w_480,q_auto/v1791261527/VID_20261002_022634_777_bsl.jpg",
-  },
-  {
-    id: 4,
-    src: "https://res.cloudinary.com/rbdpzww9/video/upload/q_auto,w_720/v1791113870/VID_20261004_043722_002_bsl.mp4",
-    poster: "https://res.cloudinary.com/rbdpzww9/video/upload/so_0,w_480,q_auto/v1791113870/VID_20261004_043722_002_bsl.jpg",
-  },
-  {
-    id: 5,
-    src: "https://res.cloudinary.com/rbdpzww9/video/upload/q_auto,w_720/v1791260903/I_found_a_Crazy_trick____partnerparakeetai__jobsearch__interviewprep__interviewtips__fyppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp.mp4",
-    poster: "https://res.cloudinary.com/rbdpzww9/video/upload/so_0,w_480,q_auto/v1791260  903/I_found_a_Crazy_trick____partnerparakeetai__jobsearch__interviewprep__interviewtips__fyppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp.jpg",
-  },
-  {
-    id: 6,
-    src: "https://res.cloudinary.com/rbdpzww9/video/upload/q_auto,w_720/v1791260913/Deleting_soon____partnerastraai__exams__fyp__chatgpt__studytips_MP4.mp4",
-    poster: "https://res.cloudinary.com/rbdpzww9/video/upload/so_0,w_480,q_auto/v1791260913/Deleting_soon____partnerastraai__exams__fyp__chatgpt__studytips_MP4.jpg",
-  },
-  {
-    id: 7,
-    src: "https://res.cloudinary.com/rbdpzww9/video/upload/q_auto,w_720/v1791261076/Deleting_soon____partnerparakeetai__jobsearch__fypppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp__chatgpt__jobsearch_MP4.mp4",
-    poster: "https://res.cloudinary.com/rbdpzww9/video/upload/so_0,w_480,q_auto/v1791261076/Deleting_soon____partnerparakeetai__jobsearch__fypppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp__chatgpt__jobsearch_MP4.jpg",
-  },
-  {
-    id: 8,
-    src: "https://res.cloudinary.com/rbdpzww9/video/upload/q_auto,w_720/v1791112529/Bro_this_is_crazy____partnerastraai__exams__studytips__chatgpt__examprep_MP4.mp4",
-    poster: "https://res.cloudinary.com/rbdpzww9/video/upload/so_0,w_480,q_auto/v1791112529/Bro_this_is_crazy____partnerastraai__exams__studytips__chatgpt__examprep_MP4.jpg",
-  },
-
-
+  { id: 1, ...cld("CEBC990A-3EFB-4831-BCBA-728B1F2822C9") },
+  { id: 2, ...cld("7E681143-3055-4409-876F-95B7BBAE0627") },
+  { id: 3, ...cld("7F67E7DB-77B4-4849-8F35-52ABB02159CB") },
+  { id: 4, ...cld("57A492D5-F8F6-45DF-BA04-D0D62BBB6BDE") },
+  { id: 5, ...cld("6639002D-1D82-4BF8-84F7-A6EFB3785AE2") },
 ];
 
 export const services = [

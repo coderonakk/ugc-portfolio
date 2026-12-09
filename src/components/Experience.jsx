@@ -1,61 +1,77 @@
+import { useState } from "react";
 import { experience } from "../data";
 import Hand from "./Hand";
 import Reveal from "./Reveal";
 
+// How many brand blocks show before "Show all". Change this number to taste.
+const INITIAL = 12;
+
+// Only shown if a brand has a logo. No logo = clean text block, nothing to fill in.
 function Logo({ brand, logo }) {
   return (
-    <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-ink md:h-14 md:w-14">
-      {logo ? (
-        <img
-          src={logo}
-          alt={`${brand} logo`}
-          className="h-full w-full object-contain p-2"
-        />
-      ) : (
-        <span className="text-xl font-extrabold text-black">{brand[0]}</span>
-      )}
+    <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-ink md:h-11 md:w-11">
+      <img
+        src={logo}
+        alt={`${brand} logo`}
+        className="h-full w-full object-contain p-1.5"
+      />
     </div>
   );
 }
 
 export default function Experience() {
+  const [showAll, setShowAll] = useState(false);
+  const list = showAll ? experience : experience.slice(0, INITIAL);
+  const canExpand = experience.length > INITIAL;
+
+  const toggle = () => {
+    if (showAll) {
+      document
+        .getElementById("brands")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    setShowAll(!showAll);
+  };
+
   return (
-    <section className="mx-auto max-w-5xl px-5 py-14">
+    <section id="brands" className="mx-auto max-w-5xl scroll-mt-4 px-5 py-14">
       <Reveal>
         <h2 className="text-4xl font-extrabold tracking-tight md:text-6xl">
-          Top Brands I've <Hand underline>worked with</Hand>
+          Brands I've <Hand underline>worked with</Hand>
         </h2>
       </Reveal>
 
-      <div className="mt-10 border-b border-line">
-        {experience.map((e, i) => {
-          const Tag = e.link ? "a" : "div";
-          const props = e.link
-            ? { href: e.link, target: "_blank", rel: "noreferrer" }
-            : {};
-          return (
-            <Reveal key={e.brand} delay={i * 0.05}>
-              <Tag
-                {...props}
-                className="flex items-center gap-4 border-t border-line py-5 md:gap-6 md:py-6"
-              >
-                <Logo brand={e.brand} logo={e.logo} />
-                <div className="min-w-0 flex-1">
-                  <h3 className="truncate text-2xl font-bold tracking-tight md:text-4xl">
-                    {e.brand}
-                  </h3>
-                  <p className="mt-0.5 text-xs tracking-widest text-muted uppercase md:hidden">
-                    {e.category}
-                  </p>
-                </div>
-                <span className="hidden text-sm tracking-widest text-muted uppercase md:block">
+      <div className="mt-10 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 md:gap-3">
+        {list.map((e, i) => (
+          <Reveal key={e.brand} delay={(i % 4) * 0.05}>
+            <div className="flex h-full items-center gap-3 rounded-2xl border border-line bg-card px-4 py-4">
+              {e.logo && <Logo brand={e.brand} logo={e.logo} />}
+              <div className="min-w-0 flex-1">
+                <h3 className="text-base leading-tight font-bold tracking-tight break-words md:text-lg">
+                  {e.brand}
+                </h3>
+                <p className="mt-1 truncate text-[10px] tracking-widest text-muted uppercase">
                   {e.category}
-                </span>
-              </Tag>
-            </Reveal>
-          );
-        })}
+                </p>
+              </div>
+              <span aria-hidden="true" className="shrink-0 text-sm text-accent">
+                ✦
+              </span>
+            </div>
+          </Reveal>
+        ))}
       </div>
+
+      {canExpand && (
+        <div className="mt-6 text-center">
+          <button
+            onClick={toggle}
+            className="rounded-full border border-line px-6 py-3 text-sm font-semibold"
+          >
+            {showAll ? "Show less ↑" : `Show all ${experience.length} brands ↓`}
+          </button>
+        </div>
+      )}
     </section>
   );
 }
