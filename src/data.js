@@ -7,7 +7,7 @@ export const profile = {
   role: "UGC Creator",
   tagline: "I make content people",
   taglineHand: "actually watch.", // shows in yellow handwriting
-  bio: "20M+ views generated. Scroll-stopping UGC for brands that want real attention, not just polished ads.",
+  bio: "30M+ views generated. Scroll-stopping UGC for brands that want real attention, not just polished ads.",
   photo: "https://res.cloudinary.com/rbdpzww9/image/upload/v1796798188/CACBF107-5073-4837-9357-D18CC1B87044.png",
   handle: "@techwithronak65",
   instagram: "https://instagram.com/techwithronak65",
