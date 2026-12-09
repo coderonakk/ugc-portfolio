@@ -8,7 +8,7 @@ export const profile = {
   tagline: "I make content people",
   taglineHand: "actually watch.", // shows in yellow handwriting
   bio: "20M+ views generated. Scroll-stopping UGC for brands that want real attention, not just polished ads.",
-  photo: "https://res.cloudinary.com/rbdpzww9/image/upload/v1791261866/file_00000000bcdc821188659d1c9b531e20.png",
+  photo: "https://res.cloudinary.com/rbdpzww9/image/upload/v1796798188/CACBF107-5073-4837-9357-D18CC1B87044.png",
   handle: "@techwithronak65",
   instagram: "https://instagram.com/techwithronak65",
   email: "workwithronakk@gmail.com",
